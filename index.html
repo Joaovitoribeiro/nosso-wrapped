@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1a12">
+<title>Nosso Wrapped 4 anos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: tela cheia tipo stories, um slide por vez, toque para avançar. Visual único: café e creme da capa da playlist; fotos em tela cheia; tema "leveza". */
+:root {
+  --cafe: #2a1a12;
+  --cafe-2: #4a2e20;
+  --caramelo: #b07a4f;
+  --areia: #dcc3a1;
+  --creme: #f3e6d2;
+  --tinta: #f7eee2;
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--cafe); color: var(--tinta); font-family: var(--body); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+
+.stage { position: fixed; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.bars { position: absolute; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 10px); left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); display: flex; gap: 3px; }
+.bar { flex: 1; height: 3px; border-radius: 2px; background: rgba(247, 238, 226, .28); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tinta); }
+.bar.done i, .bar.on i { width: 100%; }
+.stage.light-ui .bar { background: rgba(42,26,18,.18); }
+.stage.light-ui .bar i { background: var(--cafe); }
+.bar.on i { transition: width .35s ease; }
+
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  padding-block: calc(env(safe-area-inset-top, 0px) + 52px) calc(env(safe-area-inset-bottom, 0px) + 52px);
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px));
+  visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility 0s linear .5s; overflow: hidden; }
+.slide.active { visibility: visible; opacity: 1; transition: opacity .5s ease; }
+.wrap { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 1rem; max-width: 34rem; width: 100%; margin-inline: auto; min-width: 0; }
+.slide.bottom { justify-content: flex-end; }
+
+/* Fundos */
+.bg-capa { background: var(--cafe) url("capa.jpg") center/cover; }
+.bg-capa::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,18,.3), rgba(42,26,18,.82)); }
+.bg-cafe { background: radial-gradient(120% 80% at 80% 10%, var(--cafe-2), var(--cafe) 70%); }
+.bg-caramelo { background: radial-gradient(130% 90% at 10% 90%, #8a5a37, var(--cafe-2) 75%); }
+.bg-creme { background: radial-gradient(120% 90% at 50% 0%, #fff8ec, var(--areia) 90%); color: var(--cafe); }
+
+/* Foto em tela cheia */
+.photo { position: absolute; inset: 0; z-index: 0; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,18,.35) 0%, rgba(42,26,18,0) 30%, rgba(42,26,18,.2) 50%, rgba(42,26,18,.92) 100%); }
+.slide.active .photo img { animation: drift 9s ease-out both; }
+@keyframes drift { from { transform: scale(1.12); } to { transform: scale(1.0); } }
+
+.eyebrow { font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; opacity: .78; }
+h1, h2 { font-family: var(--display); font-weight: 800; line-height: .95; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 12.5vw, 5rem); }
+h2 { font-size: clamp(2rem, 9vw, 3.4rem); }
+em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+p { margin: 0; font-size: 1.06rem; line-height: 1.5; max-width: 30rem; }
+.big { font-family: var(--display); font-weight: 800; font-size: clamp(4.5rem, 24vw, 9rem); line-height: .85; letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: var(--areia); }
+.muted { opacity: .72; }
+.small { font-size: .86rem; opacity: .7; }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.2rem; }
+.stats div { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.stats b { font-family: var(--display); font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--areia); }
+.stats span { font-size: .84rem; opacity: .75; }
+
+/* Linha do tempo do lado A */
+.timeline { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; align-items: center; }
+.timeline .d { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 13vw, 4rem); line-height: 1; letter-spacing: -.03em; color: var(--creme); font-variant-numeric: tabular-nums; }
+.timeline .l { font-size: 1rem; line-height: 1.3; }
+.timeline .l small { display: block; opacity: .7; font-size: .82rem; }
+.timeline .gap { grid-column: 1 / -1; display: flex; align-items: center; gap: .7rem; padding-block: .5rem; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--areia); }
+.timeline .gap::before { content: ""; width: 2px; height: 3.2rem; background: linear-gradient(var(--areia), transparent); margin-left: 1.6rem; }
+
+/* Listas tipo "top músicas" */
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+.list li { display: grid; grid-template-columns: 1.6rem 3.4rem 1fr; align-items: center; gap: .75rem; }
+.list.noart li { grid-template-columns: 1.6rem 1fr; }
+.list .n { font-family: var(--display); font-weight: 800; font-size: 1.4rem; color: var(--areia); font-variant-numeric: tabular-nums; text-align: right; }
+.list .art { width: 3.4rem; height: 3.4rem; border-radius: 4px; overflow: hidden; background: url("capa.jpg") center/cover; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: .8rem; color: var(--cafe); letter-spacing: -.01em; line-height: 1; text-align: center; }
+.list .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.list .t { font-size: 1.05rem; font-weight: 600; line-height: 1.2; min-width: 0; }
+.list .t span { display: block; font-size: .86rem; font-weight: 400; opacity: .7; margin-top: .15rem; }
+
+.list.compact { gap: .55rem; }
+.list.compact li { grid-template-columns: 1.4rem 2.8rem 1fr; gap: .65rem; }
+.list.compact .art { width: 2.8rem; height: 2.8rem; }
+.list.compact .n { font-size: 1.15rem; }
+.list.compact .t { font-size: .98rem; }
+/* Rolo de câmera */
+.reel { position: absolute; inset: 0; z-index: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; transform: rotate(-6deg) scale(1.18); }
+.row { display: flex; gap: 10px; width: max-content; animation: slide 70s linear infinite; }
+.row.rev { animation-direction: reverse; animation-duration: 85s; }
+.row img { height: 24vh; width: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; display: block; max-width: none; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.reel-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(42,26,18,.15) 0%, rgba(42,26,18,.25) 45%, rgba(42,26,18,.94) 78%); }
+
+/* Gêneros (barras) */
+.genres { display: flex; flex-direction: column; gap: .95rem; }
+.g { display: flex; flex-direction: column; gap: .35rem; }
+.g .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-weight: 600; font-size: 1.05rem; }
+.g .top b { font-family: var(--display); font-variant-numeric: tabular-nums; }
+.g .track { height: 12px; border-radius: 6px; background: rgba(42,26,18,.12); overflow: hidden; }
+.g .fill { height: 100%; border-radius: 6px; background: var(--cafe-2); width: var(--w); }
+.g:first-child .fill { background: var(--caramelo); }
+.slide.active .g .fill { animation: grow 1.1s cubic-bezier(.2,.8,.2,1) both; }
+.slide.active .g:nth-child(2) .fill { animation-delay: .1s; } .slide.active .g:nth-child(3) .fill { animation-delay: .2s; } .slide.active .g:nth-child(4) .fill { animation-delay: .3s; }
+@keyframes grow { from { width: 0; } }
+
+/* Fila */
+.queue { display: flex; flex-direction: column; border-top: 1px solid rgba(247,238,226,.2); }
+.queue div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .95rem; border-bottom: 1px solid rgba(247,238,226,.2); }
+.queue b { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 8vw, 2.4rem); letter-spacing: -.02em; }
+.queue span { font-size: .82rem; opacity: .65; text-align: right; }
+
+/* Música */
+.cover { width: min(58vw, 14rem); aspect-ratio: 1; max-width: 100%; border-radius: 6px; background: url("capa.jpg") center/cover; box-shadow: 0 18px 40px rgba(0,0,0,.45); position: relative; }
+.cover::after { content: "4 Years and Counting"; position: absolute; left: 12px; bottom: 10px; right: 12px; font-family: var(--display); font-weight: 800; font-size: .95rem; color: var(--tinta); letter-spacing: -.01em; }
+.eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; margin-right: .5rem; vertical-align: -1px; }
+.eq i { width: 3px; background: var(--areia); animation: eq 1s ease-in-out infinite; height: 40%; }
+.eq i:nth-child(2) { animation-delay: .2s; } .eq i:nth-child(3) { animation-delay: .4s; }
+@keyframes eq { 50% { height: 100%; } }
+
+/* Palavra */
+.word { font-family: var(--serif); font-style: italic; font-size: clamp(3.2rem, 17vw, 6.5rem); line-height: .95; color: var(--cafe-2); overflow-wrap: anywhere; }
+.bg-creme .eyebrow { color: var(--cafe-2); }
+
+/* Oração */
+.prayer { font-family: var(--serif); font-size: clamp(1.75rem, 7.6vw, 2.6rem); line-height: 1.15; color: var(--cafe); text-wrap: pretty; }
+.prayer em { color: var(--caramelo); }
+.rule { width: 3rem; height: 2px; background: var(--caramelo); }
+.feather { position: absolute; z-index: 1; border-radius: 50%; background: radial-gradient(circle, rgba(176,122,79,.55), rgba(176,122,79,0) 70%); pointer-events: none; animation: rise linear infinite; }
+@keyframes rise { from { transform: translateY(110vh); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-20vh); opacity: 0; } }
+
+/* Carta */
+.letter p { font-size: 1.06rem; line-height: 1.6; }
+.sign { font-family: var(--serif); font-style: italic; font-size: 1.7rem; color: var(--areia); }
+
+.btn { align-self: flex-start; font: 600 1rem var(--body); color: var(--cafe); background: var(--creme); border: 0; border-radius: 999px; padding: .85rem 1.5rem; cursor: pointer; position: relative; z-index: 6; }
+.btn:focus-visible { outline: 3px solid var(--caramelo); outline-offset: 3px; }
+.hint { position: absolute; z-index: 5; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); left: 0; right: 0; text-align: center; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .55; pointer-events: none; }
+.hint.dark { color: var(--cafe); }
+
+
+/* Letra da música */
+.lyric { font-family: var(--serif); font-size: clamp(1.3rem, 5.6vw, 1.8rem); line-height: 1.3; color: var(--creme); }
+.lyric.chorus { font-style: italic; color: var(--areia); }
+.btn.ghost { background: transparent; color: var(--creme); border: 1.5px solid rgba(247,238,226,.5); text-decoration: none; }
+
+/* Legendas casuais das fotos */
+.date { font-size: .9rem; font-weight: 500; opacity: .85; }
+.cap { font-family: var(--body); font-weight: 600; font-size: 1.45rem; line-height: 1.25; max-width: 26rem; }
+.photo::after { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,.7) 100%) !important; }
+.slide.active .photo img { animation: none; }
+/* Botão da música */
+.music { position: absolute; z-index: 7; top: calc(env(safe-area-inset-top, 0px) + 24px); right: max(12px, env(safe-area-inset-right, 0px)); font: 600 .8rem var(--body); color: var(--tinta); background: rgba(42,26,18,.55); border: 1px solid rgba(247,238,226,.35); border-radius: 999px; padding: .45rem .8rem; cursor: pointer; backdrop-filter: blur(6px); }
+.stage.light-ui .music { color: var(--cafe); background: rgba(243,230,210,.7); border-color: rgba(42,26,18,.3); }
+
+/* Quiz */
+.q { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+.opts { display: flex; flex-direction: column; gap: .5rem; }
+.opt { font: 600 1.1rem var(--body); text-align: left; color: var(--tinta); background: rgba(247,238,226,.08); border: 1.5px solid rgba(247,238,226,.35); border-radius: 14px; padding: .85rem 1rem; cursor: pointer; position: relative; z-index: 6; transition: background .2s, border-color .2s, opacity .2s; }
+.opt:focus-visible { outline: 3px solid var(--areia); outline-offset: 2px; }
+.opt.right { background: var(--creme); color: var(--cafe); border-color: var(--creme); }
+.opt.wrong { background: rgba(160,60,40,.45); border-color: rgba(220,120,90,.8); }
+.answered .opt:not(.right):not(.wrong) { opacity: .4; }
+.answered .opt { cursor: default; }
+.fb { font-weight: 600; font-size: 1.1rem; min-height: 1.6em; color: var(--areia); }
+
+.burst { position: fixed; z-index: 8; pointer-events: none; font-size: 1.9rem; line-height: 1; animation: burst 1.6s cubic-bezier(.15,.7,.3,1) forwards; }
+@keyframes burst { 0% { transform: translate(-50%,-50%) scale(.3); opacity: 1; } 60% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)) scale(1); opacity: 0; } }
+.opt.pop { animation: pop .45s ease; }
+@keyframes pop { 40% { transform: scale(1.06); } }
+.wrong.pop { animation: shake .45s ease; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+/* Entrada dos elementos */
+.slide.active .wrap > * { animation: up .75s cubic-bezier(.2,.8,.2,1) both; }
+.slide.active .wrap > *:nth-child(2) { animation-delay: .14s; }
+.slide.active .wrap > *:nth-child(3) { animation-delay: .28s; }
+.slide.active .wrap > *:nth-child(4) { animation-delay: .42s; }
+.slide.active .wrap > *:nth-child(5) { animation-delay: .56s; }
+.slide.active .wrap > *:nth-child(6) { animation-delay: .7s; }
+@keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div class="stage" id="stage">
+  <div class="bars" id="bars"></div>
+
+  <!-- Abertura -->
+  <section class="slide bg-capa active">
+    <div class="wrap">
+      <div class="eyebrow">27 de novembro de 2026</div>
+      <h1>Amanda, <em class="s">4 anos</em> de nós.</h1>
+      <p>A nossa história até aqui, contada em fotos, números, viagens e uma oração. Toca na tela para passar.</p>
+      <button class="btn" data-next>Começar</button>
+    </div>
+  </section>
+
+  <!-- Dias -->
+  <section class="slide bg-cafe">
+    <div class="wrap">
+      <div class="eyebrow">Desde 27 de novembro de 2022</div>
+      <p>Hoje a gente completa</p>
+      <div class="big" id="days" data-count>0</div>
+      <h2>dias de namoro.</h2>
+      <div class="stats">
+        <div><b id="hours"></b><span>horas</span></div>
+        <div><b id="mins"></b><span>minutos</span></div>
+        <div><b id="weeks"></b><span>semanas</span></div>
+        <div><b id="kiss"></b><span>dias desde o primeiro beijo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Começo -->
+  <section class="slide bg-caramelo">
+    <div class="wrap">
+      <div class="eyebrow">Onde tudo começou</div>
+      <div class="timeline">
+        <div class="d">06.09</div><div class="l">O primeiro beijo<small>2022</small></div>
+        <div class="gap"><span id="gapDays">82</span>&nbsp;dias depois…</div>
+        <div class="d">27.11</div><div class="l">Eu te pedi em namoro<small>2022</small></div>
+      </div>
+      <p class="muted">E foi a melhor pergunta que eu já fiz.</p>
+    </div>
+  </section>
+
+  <!-- Quiz 1 -->
+  <section class="slide bg-caramelo quiz" data-answer="0">
+    <div class="wrap">
+      <div class="eyebrow">Pergunta 1 de 7</div>
+      <h2 class="q">Qual o filme favorito do João Vitor?</h2>
+      <div class="opts"><button class="opt" data-i="0" data-emo="🧅🟢🧅" data-fb="Acertou! Ogros são como cebolas.">Shrek</button><button class="opt" data-i="1" data-emo="🤠🚀" data-fb="Errou! É Shrek, óbvio.">Toy Story</button><button class="opt" data-i="2" data-emo="🤖⚡" data-fb="Errou! É Shrek, óbvio.">Homem de Ferro 1</button><button class="opt" data-i="3" data-emo="🛡️💥" data-fb="Errou! É Shrek, óbvio.">Vingadores</button></div>
+      <p class="fb" data-ok="Anotado!" data-bad="">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- Águas Mornas -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g37.jpg" alt="João, Amanda e a família em frente ao Águas Mornas Palace Hotel" style="object-position: 30% center"></div>
+    <div class="wrap">
+      <div class="date">Abril de 2023</div>
+      <p class="cap">Nossa primeira viagem juntos. Águas Mornas, com a família toda.</p>
+    </div>
+  </section>
+
+  <!-- Vestido azul -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g32.jpg" alt="Amanda de vestido azul, abraçada com João, à noite"></div>
+    <div class="wrap">
+      <div class="date">Dezembro de 2023</div>
+      <p class="cap">Você de vestido azul.</p>
+    </div>
+  </section>
+
+  <!-- Batismo -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g21.jpg" alt="Amanda e João juntos no dia do batismo dela"></div>
+    <div class="wrap">
+      <div class="date">Março de 2024</div>
+      <p class="cap">O dia do seu batismo.</p>
+    </div>
+  </section>
+
+  <!-- San Miguel -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g23.jpg" alt="Amanda sorrindo à mesa com um prato de massa"></div>
+    <div class="wrap">
+      <div class="date">Março de 2024</div>
+      <p class="cap">Primeira vez no San Miguel.</p>
+    </div>
+  </section>
+
+  <!-- Quiz 2 -->
+  <section class="slide bg-cafe quiz" data-answer="">
+    <div class="wrap">
+      <div class="eyebrow">Pergunta 2 de 7</div>
+      <h2 class="q">Qual música você “não aguenta” mais ouvir no carro?</h2>
+      <div class="opts"><button class="opt" data-i="0" data-emo="🤫🎶" data-fb="Enjoy the Silence de novo hoje, então.">Enjoy the Silence</button><button class="opt" data-i="1" data-emo="❄️🏔️" data-fb="Yukon no repeat, anotado.">Yukon</button><button class="opt" data-i="2" data-emo="💙📅" data-fb="Blue Monday vai tocar na volta pra casa.">Blue Monday</button><button class="opt" data-i="3" data-emo="💰💎" data-fb="Money Treasures, prepara o ouvido.">Money Treasures</button></div>
+      <p class="fb" data-ok="Vai tocar de novo hoje, viu." data-bad="">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- Gramado -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g35.jpg" alt="João e Amanda se beijando à beira de um lago em Gramado"></div>
+    <div class="wrap">
+      <div class="date">Gramado, RS</div>
+      <p class="cap">Nossa primeira vez em Gramado.</p>
+    </div>
+  </section>
+
+  <!-- Praia do Rosa -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g27.jpg" alt="João e Amanda num mirante com vista para o mar, na Praia do Rosa"></div>
+    <div class="wrap">
+      <div class="date">Praia do Rosa</div>
+      <p class="cap">Esse mirante com você.</p>
+    </div>
+  </section>
+
+  <!-- Virada -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g36.jpg" alt="João beijando Amanda na praia na virada do ano, com fogos ao fundo"></div>
+    <div class="wrap">
+      <div class="date">1º de janeiro de 2025</div>
+      <p class="cap">A virada na praia, 00h12.</p>
+    </div>
+  </section>
+
+  <!-- Maracanã -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g7.jpg" alt="João e Amanda na arquibancada do Maracanã"></div>
+    <div class="wrap">
+      <div class="date">Novembro de 2025</div>
+      <p class="cap">Mengão no Maracanã, nós dois.</p>
+    </div>
+  </section>
+
+  <!-- Floripa -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g38.jpg" alt="Hambúrgueres, batata frita e refrigerante na mesa"></div>
+    <div class="wrap">
+      <div class="date">Floripa, janeiro de 2026</div>
+      <p class="cap">O melhor hambúrguer que eu já comi na vida.</p>
+    </div>
+  </section>
+
+  <!-- Formatura -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g28.jpg" alt="Amanda de vestido verde de festa ao lado de João, de camisa escura"></div>
+    <div class="wrap">
+      <div class="date">Sua formatura</div>
+      <p class="cap">Linda demais.</p>
+    </div>
+  </section>
+
+  <!-- Gramado de novo -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g16.jpg" alt="João beijando Amanda no pôr do sol, nas montanhas"></div>
+    <div class="wrap">
+      <div class="date">Julho de 2026</div>
+      <p class="cap">Gramado de novo.</p>
+    </div>
+  </section>
+
+  <!-- Pernambuco -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g18.jpg" alt="João beijando o rosto de Amanda na piscina, com coqueiros"></div>
+    <div class="wrap">
+      <div class="date">Outubro de 2026</div>
+      <p class="cap">Japaratinga.</p>
+    </div>
+  </section>
+
+  <!-- Viagens -->
+  <section class="slide bg-caramelo">
+    <div class="wrap">
+      <div class="eyebrow">Por onde a gente já passou</div>
+      <h2>8 destinos, <em class="s">uma companhia só.</em></h2>
+      <ol class="list compact">
+        <li><span class="n">1</span><span class="art"><img src="fotos/t37.jpg" alt=""></span><span class="t">Águas Mornas<span>a primeira viagem</span></span></li>
+        <li><span class="n">2</span><span class="art"><img src="fotos/t25.jpg" alt=""></span><span class="t">Gramado<span>a primeira vez</span></span></li>
+        <li><span class="n">3</span><span class="art"><img src="fotos/t27.jpg" alt=""></span><span class="t">Praia do Rosa</span></li>
+        <li><span class="n">4</span><span class="art"><img src="fotos/t5.jpg" alt=""></span><span class="t">Rio de Janeiro<span>Maracanã, 2025</span></span></li>
+        <li><span class="n">5</span><span class="art"><img src="fotos/t38.jpg" alt=""></span><span class="t">Florianópolis<span>e o melhor hambúrguer</span></span></li>
+        <li><span class="n">6</span><span class="art"><img src="fotos/t11.jpg" alt=""></span><span class="t">Porto Alegre<span>2026</span></span></li>
+        <li><span class="n">7</span><span class="art"><img src="fotos/t15.jpg" alt=""></span><span class="t">Gramado, de novo<span>2026</span></span></li>
+        <li><span class="n">8</span><span class="art"><img src="fotos/t19.jpg" alt=""></span><span class="t">Japaratinga e Carneiros<span>2026</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Quiz 3 -->
+  <section class="slide bg-caramelo quiz" data-answer="">
+    <div class="wrap">
+      <div class="eyebrow">Pergunta 3 de 7</div>
+      <h2 class="q">Qual foi a melhor viagem que a gente fez, pra você?</h2>
+      <div class="opts"><button class="opt" data-i="0" data-emo="🍫❄️" data-fb="Gramado 2025, chocolate e frio.">Gramado 2025</button><button class="opt" data-i="1" data-emo="🌴🐠" data-fb="Japaratinga, água azul e sol.">Japaratinga 2026</button><button class="opt" data-i="2" data-emo="⚽🏖️" data-fb="Rio, Maracanã e praia.">Rio de Janeiro 2025</button><button class="opt" data-i="3" data-emo="🧣☕" data-fb="Gramado 2026, casaco e café.">Gramado 2026</button><button class="opt" data-i="4" data-emo="🌊🐚" data-fb="Bombinhas, mar lindo demais.">Bombinhas 2025</button></div>
+      <p class="fb" data-ok="Boa escolha. Bora repetir?" data-bad="">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- Rolo de câmera -->
+  <section class="slide bottom" style="background: var(--cafe)">
+    <div class="reel" id="reel"></div>
+    <div class="reel-shade"></div>
+    <div class="wrap">
+      <div class="eyebrow">Nosso rolo de câmera</div>
+      <div class="big" style="color: var(--creme)" id="nFotos">39</div>
+      <h2>fotos de nós dois, <em class="s">de 2023 até ontem.</em></h2>
+    </div>
+  </section>
+
+  <!-- Sonhos -->
+  <section class="slide bg-cafe">
+    <div class="wrap">
+      <div class="eyebrow">Os próximos capítulos</div>
+      <h2>Os lugares que <em class="s">ainda vamos conhecer.</em></h2>
+      <div class="queue">
+        <div><b>Itália</b><span>em breve</span></div>
+        <div><b>Espanha</b><span>em breve</span></div>
+        <div><b>Estados Unidos</b><span>em breve</span></div>
+      </div>
+      <p class="small">E muitos outros que a gente ainda nem sonhou.</p>
+    </div>
+  </section>
+
+  <!-- Quiz 4 -->
+  <section class="slide bg-cafe quiz" data-answer="">
+    <div class="wrap">
+      <div class="eyebrow">Pergunta 4 de 7</div>
+      <h2 class="q">Qual destino você tem mais vontade de conhecer?</h2>
+      <div class="opts"><button class="opt" data-i="0" data-emo="🍝🇮🇹" data-fb="Litoral italiano. Bora juntar.">Litoral italiano</button><button class="opt" data-i="1" data-emo="🎢🛍️" data-fb="Orlando: parque de manhã, outlet de tarde.">Parques e outlets de Orlando, EUA</button><button class="opt" data-i="2" data-emo="⚽🏟️" data-fb="Todos os estádios de Madrid. Eu topo na hora.">Todos os estádios de Madrid, Espanha</button><button class="opt" data-i="3" data-emo="🍁🏔️" data-fb="Vancouver, a sua pira do momento.">A sua pira do momento: Vancouver, Canadá</button></div>
+      <p class="fb" data-ok="Anotado. Já entrou na nossa lista." data-bad="">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- Quiz 5 -->
+  <section class="slide bg-caramelo quiz" data-answer="">
+    <div class="wrap">
+      <div class="eyebrow">Pergunta 5 de 7</div>
+      <h2 class="q">O que você mais gosta em mim?</h2>
+      <div class="opts"><button class="opt" data-i="0" data-emo="💇‍♂️✨" data-fb="O cabelo, sabia.">Meu cabelo</button><button class="opt" data-i="1" data-emo="😄💛" data-fb="O meu jeito. Fiquei bobo.">Meu jeito</button><button class="opt" data-i="2" data-emo="🕶️🔥" data-fb="O estilo, claro.">Meu estilo</button><button class="opt" data-i="3" data-emo="😍✨" data-fb="Assim eu fico sem graça.">Minha aparência</button></div>
+      <p class="fb" data-ok="Fiquei feliz, viu." data-bad="">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- Quiz 6 -->
+  <section class="slide bg-cafe quiz" data-answer="">
+    <div class="wrap">
+      <div class="eyebrow">Pergunta 6 de 7</div>
+      <h2 class="q">Como você pode melhorar por nós?</h2>
+      <div class="opts"><button class="opt" data-i="0" data-emo="🕊️🤍" data-fb="Menos orgulho. A gente cresce junto.">Menos orgulho</button><button class="opt" data-i="1" data-emo="⏳🌿" data-fb="Mais paciência. A gente cresce junto.">Mais paciência</button><button class="opt" data-i="2" data-emo="🤨😂" data-fb="Mais orgulho? Essa eu não sei se vale.">Mais orgulho</button><button class="opt" data-i="3" data-emo="🤍🕊️" data-fb="Perdoando. A gente cresce junto.">Perdoando</button></div>
+      <p class="fb" data-ok="Anotado. A gente cresce junto." data-bad="">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- Quiz 7 -->
+  <section class="slide bg-caramelo quiz" data-answer="">
+    <div class="wrap">
+      <div class="eyebrow">Pergunta 7 de 7</div>
+      <h2 class="q">E o que eu posso melhorar por nós?</h2>
+      <div class="opts"><button class="opt" data-i="0" data-emo="🫶💛" data-fb="Mais preocupação. Prometo.">Mais preocupação</button><button class="opt" data-i="1" data-emo="🎭🤐" data-fb="Menos drama. Vou tentar, juro.">Menos drama e repetindo</button><button class="opt" data-i="2" data-emo="🍫🚫" data-fb="Menos chocolate? Essa vai ser difícil…">Menos chocolate</button><button class="opt" data-i="3" data-emo="🥊😂" data-fb="Mais brigas? Essa não vale!">Mais brigas</button></div>
+      <p class="fb" data-ok="Prometo me esforçar." data-bad="">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- Trilha -->
+  <section class="slide bg-cafe">
+    <div class="wrap">
+      <div class="eyebrow">A trilha dos nossos dias</div>
+      <div class="cover"></div>
+      <h2><span class="eq"><i></i><i></i><i></i></span>Lovely Day</h2>
+      <p class="muted" style="margin-top:-.6rem">Bill Withers</p>
+      <ol class="list noart">
+        <li><span class="n">2</span><span class="t">Banana Pancakes<span>Jack Johnson</span></span></li>
+        <li><span class="n">3</span><span class="t">Mais Ninguém<span>Banda do Mar</span></span></li>
+        <li><span class="n">4</span><span class="t">Sunday Best<span>Surfaces</span></span></li>
+        <li><span class="n">5</span><span class="t">Here Comes the Sun<span>The Beatles</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Resposta de oração -->
+  <section class="slide bg-cafe" id="songSlide">
+    <div class="wrap">
+      <div class="eyebrow">Antes de você chegar</div>
+      <p class="lyric">Você me trouxe um caminhão de coisas boas<br>Foi minha sorte disfarçada de pessoa<br>Por tantas noites que eu passei juntando as mãos<br>Pedindo ao céu pra me mandar uma direção</p>
+      <p class="lyric chorus">Deus é muito bom<br>Ouviu minha oração<br>Deus é muito bom<br>Mandou seu coração</p>
+      <p class="small">“Deus é muito bom”, Luan Santana</p>
+    </div>
+  </section>
+
+  <section class="slide bg-capa">
+    <div class="wrap">
+      <div class="eyebrow">Por isso eu tenho certeza</div>
+      <h1>Você foi a resposta <em class="s">de uma oração.</em></h1>
+    </div>
+  </section>
+
+  <!-- Oração -->
+  <section class="slide bg-creme" data-hint="dark" id="prayerSlide">
+    <div class="wrap">
+      <div class="eyebrow">E agora, a minha oração por nós</div>
+      <div class="rule"></div>
+      <p class="prayer">Eu oro para que o nosso relacionamento seja <em>mais leve</em>, que os nossos corações estejam voltados para Deus, e que sejamos um exemplo de casal aqui na terra.</p>
+      <div class="rule"></div>
+      <p class="small" style="opacity:.8">A palavra do nosso quinto ano: leveza.</p>
+    </div>
+  </section>
+
+  <!-- Fim -->
+  <section class="slide bottom">
+    <div class="photo"><img src="fotos/g33.jpg" alt="João e Amanda se beijando, rindo"></div>
+    <div class="wrap">
+      <div class="eyebrow">Feliz 4 anos</div>
+      <h1>Eu te amo, <em class="s">pitiquilinha.</em></h1>
+      <p>Que venham os próximos capítulos. Eu quero escrever todos com você.</p>
+      <button class="btn" data-restart>Ver de novo</button>
+    </div>
+  </section>
+
+  <div class="hint" id="hint">Toque para continuar</div>
+  <button class="music" id="musicBtn" hidden>❚❚ Pausar música</button>
+  <audio id="song" src="musica.mp3" preload="auto"></audio>
+</div>
+
+<script>
+const INICIO = new Date("2022-11-27T00:00:00");
+const BEIJO = new Date("2022-09-06T00:00:00");
+const ROLO = [37,32,21,23,33,22,35,25,30,36,24,31,2,4,6,5,7,8,9,38,10,11,14,13,12,15,16,17,18,19,20,0,1,3,26,27,28,29,34];
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("pt-BR");
+const dayDiff = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+
+const now = new Date();
+const days = dayDiff(INICIO, now);
+$("days").dataset.target = days;
+$("days").textContent = fmt(days);
+$("hours").textContent = fmt(days * 24);
+$("mins").textContent = fmt(days * 1440);
+$("weeks").textContent = fmt(Math.floor(days / 7));
+$("kiss").textContent = fmt(dayDiff(BEIJO, now));
+$("gapDays").textContent = dayDiff(BEIJO, INICIO);
+
+// Rolo de câmera: duas fileiras que deslizam em sentidos opostos
+const half = Math.ceil(ROLO.length / 2);
+const rowHTML = ids => { const imgs = ids.map(i => `<img src="fotos/t${i}.jpg" alt="" loading="lazy">`).join(""); return imgs + imgs; };
+$("reel").innerHTML = `<div class="row">${rowHTML(ROLO.slice(0, half))}</div><div class="row rev">${rowHTML(ROLO.slice(half))}</div><div class="row">${rowHTML(ROLO.slice(8, 8 + half))}</div>`;
+
+// Partículas suaves no slide da oração
+const ps = $("prayerSlide");
+for (let i = 0; i < 14; i++) {
+  const f = document.createElement("span"); const s = 4 + Math.random() * 10;
+  f.className = "feather";
+  f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${10 + Math.random() * 10}s;animation-delay:${-Math.random() * 20}s`;
+  ps.appendChild(f);
+}
+
+const slides = [...document.querySelectorAll(".slide")];
+const bars = $("bars");
+bars.innerHTML = slides.map(() => '<div class="bar"><i></i></div>').join("");
+let cur = 0;
+
+function countUp(el) {
+  const target = +el.dataset.target || 0;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmt(target); return; }
+  const t0 = performance.now(), dur = 1600;
+  const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+
+// Música: começa na tela da letra e segue até o fim
+const song = $("song"), mbtn = $("musicBtn");
+const songIdx = 1; // toca assim que ela sai da abertura
+song.loop = true;
+let fadeT = null;
+function fadeTo(v, done) {
+  clearInterval(fadeT);
+  fadeT = setInterval(() => {
+    const d = v - song.volume;
+    if (Math.abs(d) < 0.05) { song.volume = v; clearInterval(fadeT); done && done(); return; }
+    song.volume = Math.max(0, Math.min(1, song.volume + Math.sign(d) * 0.05));
+  }, 60);
+}
+function playSong() {
+  if (!song.paused) return;
+  song.volume = 0;
+  const pr = song.play();
+  if (pr && pr.catch) pr.catch(() => { mbtn.hidden = false; mbtn.textContent = "▶ Tocar música"; });
+  fadeTo(1);
+}
+function stopSong(reset) { fadeTo(0, () => { song.pause(); if (reset) song.currentTime = 0; }); }
+song.addEventListener("play", () => { mbtn.hidden = false; mbtn.textContent = "❚❚ Pausar música"; });
+song.addEventListener("pause", () => { if (cur >= songIdx) mbtn.textContent = "▶ Tocar música"; else mbtn.hidden = true; });
+mbtn.addEventListener("click", e => { e.stopPropagation(); if (song.paused) { song.volume = 1; song.play().catch(() => {}); } else song.pause(); });
+function syncSong() {
+  if (cur >= songIdx) playSong();
+  else if (!song.paused) stopSong(true);
+  else mbtn.hidden = true;
+}
+
+// Quiz: só avança depois de responder
+const locked = () => slides[cur].classList.contains("quiz") && !slides[cur].classList.contains("answered");
+function burstFrom(el, emo) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !emo) return;
+  const chars = [...new Intl.Segmenter("pt", { granularity: "grapheme" }).segment(emo)].map(x => x.segment);
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let k = 0; k < 26; k++) {
+    const sp = document.createElement("span"); sp.className = "burst"; sp.textContent = chars[k % chars.length];
+    const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 190;
+    sp.style.cssText = `left:${cx}px;top:${cy}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 60}px;--r:${(Math.random() - .5) * 120}deg;animation-delay:${Math.random() * .15}s;font-size:${1.3 + Math.random() * 1.2}rem`;
+    document.body.appendChild(sp); setTimeout(() => sp.remove(), 2000);
+  }
+}
+
+function answer(opt) {
+  const sl = opt.closest(".slide"); if (sl.classList.contains("answered")) return;
+  const i = +opt.dataset.i, fb = sl.querySelector(".fb");
+  sl.classList.add("answered");
+  if (sl.dataset.answer === "") { // pergunta de opinião: a escolha dela é a certa
+    opt.classList.add("right");
+    fb.textContent = opt.dataset.fb || fb.dataset.ok;
+  } else {
+    const right = +sl.dataset.answer;
+    sl.querySelectorAll(".opt")[right].classList.add("right");
+    if (i !== right) opt.classList.add("wrong");
+    fb.textContent = opt.dataset.fb || (i === right ? fb.dataset.ok : fb.dataset.bad);
+  }
+  opt.classList.add("pop");
+  const rightOpt = sl.querySelector(".opt.right");
+  burstFrom(opt, opt.classList.contains("wrong") ? opt.dataset.emo : (rightOpt || opt).dataset.emo);
+  if (opt.classList.contains("wrong") && rightOpt) setTimeout(() => burstFrom(rightOpt, rightOpt.dataset.emo), 700);
+  $("hint").hidden = false;
+}
+
+function resetQuiz(sl) {
+  sl.classList.remove("answered");
+  sl.querySelectorAll(".opt").forEach(o => o.classList.remove("right", "wrong", "pop"));
+  const fb = sl.querySelector(".fb"); if (fb) fb.innerHTML = "&nbsp;";
+}
+
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  if (slides[cur].classList.contains("quiz")) resetQuiz(slides[cur]);
+  slides.forEach((s, k) => s.classList.toggle("active", k === cur));
+  [...bars.children].forEach((b, k) => { b.className = "bar" + (k < cur ? " done" : k === cur ? " on" : ""); });
+  const hint = $("hint");
+  hint.hidden = cur === slides.length - 1 || cur === 0 || locked();
+  hint.classList.toggle("dark", slides[cur].dataset.hint === "dark");
+  $("stage").classList.toggle("light-ui", slides[cur].dataset.hint === "dark");
+  slides[cur].querySelectorAll("[data-count]").forEach(countUp);
+  if (typeof syncSong === "function" && songIdx >= 0) syncSong();
+}
+show(0);
+
+$("stage").addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const opt = e.target.closest(".opt");
+  if (opt) return answer(opt);
+  if (locked() && e.clientX / window.innerWidth >= 0.3) return;
+  if (e.target.closest("[data-restart]")) return show(0);
+  if (e.target.closest("[data-next]")) return show(cur + 1);
+  show(cur + (e.clientX / window.innerWidth < 0.3 ? -1 : 1));
+});
+document.addEventListener("keydown", e => {
+  if ((e.key === "ArrowRight" || e.key === " ") && !locked()) show(cur + 1);
+  if (e.key === "ArrowLeft") show(cur - 1);
+});
+let sx = null;
+$("stage").addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+$("stage").addEventListener("touchend", e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 60) { e.preventDefault(); if (dx < 0 && locked()) return; show(cur + (dx < 0 ? 1 : -1)); }
+});
+</script>
+
+</body>
+</html>
